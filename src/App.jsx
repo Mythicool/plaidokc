@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Aurora from './components/Aurora'
 import ShinyText from './components/ShinyText'
+import SplitText from './components/SplitText'
 import SpotlightCard from './components/SpotlightCard'
 import Particles from './components/Particles'
 import Dock from './components/Dock'
@@ -25,24 +26,29 @@ function App() {
   }
 
   const dockItems = [
-    { 
-      icon: '🏠', 
-      label: 'Home', 
+    {
+      icon: '🏠',
+      label: 'Home',
       onClick: () => scrollToSection('home')
     },
-    { 
-      icon: '🐱', 
-      label: 'Our Cats', 
+    {
+      icon: '🐱',
+      label: 'Our Cats',
       onClick: () => scrollToSection('cats')
     },
-    { 
-      icon: '☕', 
-      label: 'Menu', 
+    {
+      icon: '☕',
+      label: 'Menu',
       onClick: () => scrollToSection('menu')
     },
-    { 
-      icon: '📍', 
-      label: 'Visit Us', 
+    {
+      icon: '🎉',
+      label: 'Events',
+      onClick: () => scrollToSection('events')
+    },
+    {
+      icon: '📍',
+      label: 'Visit Us',
       onClick: () => scrollToSection('visit')
     },
   ]
@@ -72,7 +78,7 @@ function App() {
       name: "Luna",
       breed: "Russian Blue",
       age: "2 years",
-      gender: "Female", 
+      gender: "Female",
       personality: "Playful and loves chasing laser pointers",
       fullDescription: "Luna is our resident acrobat with stunning silver-blue fur that shimmers in the cafe lighting. She's incredibly intelligent and loves interactive play. Luna has mastered the art of the perfect pounce and can often be found performing impressive leaps between cat trees. She's social but selective about her human friends, preferring those who appreciate her playful nature.",
       likes: ["Laser pointers", "Feather toys", "High perches", "Interactive puzzles"],
@@ -169,31 +175,31 @@ function App() {
       category: "☕ Coffee & Espresso",
       emoji: "☕",
       items: [
-        { 
-          name: "Purrfect Latte", 
-          price: "$5.50", 
+        {
+          name: "Purrfect Latte",
+          price: "$5.50",
           description: "Our signature house blend with velvety steamed milk and a delicate foam paw print",
           popular: true
         },
-        { 
-          name: "Whiskers Cappuccino", 
-          price: "$4.75", 
-          description: "Rich double espresso topped with perfectly frothed milk and artistic cat foam art" 
+        {
+          name: "Whiskers Cappuccino",
+          price: "$4.75",
+          description: "Rich double espresso topped with perfectly frothed milk and artistic cat foam art"
         },
-        { 
-          name: "Tabby Cold Brew", 
-          price: "$4.25", 
-          description: "Smooth, slow-steeped cold brew coffee served over ice with a hint of vanilla" 
+        {
+          name: "Tabby Cold Brew",
+          price: "$4.25",
+          description: "Smooth, slow-steeped cold brew coffee served over ice with a hint of vanilla"
         },
-        { 
-          name: "Catnip Mocha", 
-          price: "$6.25", 
-          description: "Decadent chocolate and espresso blend with whipped cream (no actual catnip!)" 
+        {
+          name: "Catnip Mocha",
+          price: "$6.25",
+          description: "Decadent chocolate and espresso blend with whipped cream (no actual catnip!)"
         },
-        { 
-          name: "Sleepy Kitty Decaf", 
-          price: "$4.00", 
-          description: "Gentle decaf blend perfect for evening visits with our calm cats" 
+        {
+          name: "Sleepy Kitty Decaf",
+          price: "$4.00",
+          description: "Gentle decaf blend perfect for evening visits with our calm cats"
         }
       ]
     },
@@ -201,25 +207,25 @@ function App() {
       category: "🫖 Specialty Teas & Drinks",
       emoji: "🫖",
       items: [
-        { 
-          name: "Chamomile Dreams", 
-          price: "$4.25", 
-          description: "Soothing chamomile tea blend, perfect for relaxing with our sleepy cats" 
+        {
+          name: "Chamomile Dreams",
+          price: "$4.25",
+          description: "Soothing chamomile tea blend, perfect for relaxing with our sleepy cats"
         },
-        { 
-          name: "Ginger Spice Chai", 
-          price: "$4.75", 
-          description: "Warming spiced chai latte named after our energetic orange tabby" 
+        {
+          name: "Ginger Spice Chai",
+          price: "$4.75",
+          description: "Warming spiced chai latte named after our energetic orange tabby"
         },
-        { 
-          name: "Luna's Lavender Latte", 
-          price: "$5.25", 
-          description: "Calming lavender-infused latte with oat milk and a touch of honey" 
+        {
+          name: "Luna's Lavender Latte",
+          price: "$5.25",
+          description: "Calming lavender-infused latte with oat milk and a touch of honey"
         },
-        { 
-          name: "Hot Chocolate Purr", 
-          price: "$4.50", 
-          description: "Rich hot chocolate topped with marshmallows and a sprinkle of cinnamon" 
+        {
+          name: "Hot Chocolate Purr",
+          price: "$4.50",
+          description: "Rich hot chocolate topped with marshmallows and a sprinkle of cinnamon"
         }
       ]
     },
@@ -227,31 +233,31 @@ function App() {
       category: "🥐 Fresh Pastries & Treats",
       emoji: "🥐",
       items: [
-        { 
-          name: "Cat Paw Croissants", 
-          price: "$3.50", 
+        {
+          name: "Cat Paw Croissants",
+          price: "$3.50",
           description: "Buttery, flaky croissants shaped like adorable cat paws, baked fresh daily",
           popular: true
         },
-        { 
-          name: "Tuna Melt Sandwich", 
-          price: "$8.95", 
-          description: "Fresh albacore tuna salad with melted cheese on artisan sourdough bread" 
+        {
+          name: "Tuna Melt Sandwich",
+          price: "$8.95",
+          description: "Fresh albacore tuna salad with melted cheese on artisan sourdough bread"
         },
-        { 
-          name: "Catnip Cookies", 
-          price: "$2.75", 
-          description: "Sweet sugar cookies shaped like cats (catnip-free and human-approved!)" 
+        {
+          name: "Catnip Cookies",
+          price: "$2.75",
+          description: "Sweet sugar cookies shaped like cats (catnip-free and human-approved!)"
         },
-        { 
-          name: "Whiskers' Blueberry Muffins", 
-          price: "$4.25", 
-          description: "Fluffy muffins bursting with fresh blueberries and a crumbly top" 
+        {
+          name: "Whiskers' Blueberry Muffins",
+          price: "$4.25",
+          description: "Fluffy muffins bursting with fresh blueberries and a crumbly top"
         },
-        { 
-          name: "Salmon Bagel", 
-          price: "$9.50", 
-          description: "Everything bagel with cream cheese, smoked salmon, capers, and red onion" 
+        {
+          name: "Salmon Bagel",
+          price: "$9.50",
+          description: "Everything bagel with cream cheese, smoked salmon, capers, and red onion"
         }
       ]
     },
@@ -259,25 +265,25 @@ function App() {
       category: "🍰 Sweet Indulgences",
       emoji: "🍰",
       items: [
-        { 
-          name: "Buttercup's Cheesecake", 
-          price: "$6.50", 
-          description: "Creamy New York style cheesecake with seasonal fruit compote" 
+        {
+          name: "Buttercup's Cheesecake",
+          price: "$6.50",
+          description: "Creamy New York style cheesecake with seasonal fruit compote"
         },
-        { 
-          name: "Chocolate Cat Cake", 
-          price: "$5.75", 
-          description: "Rich chocolate cake shaped like a sleeping cat, with chocolate ganache" 
+        {
+          name: "Chocolate Cat Cake",
+          price: "$5.75",
+          description: "Rich chocolate cake shaped like a sleeping cat, with chocolate ganache"
         },
-        { 
-          name: "Lemon Meringue Tart", 
-          price: "$5.25", 
-          description: "Tangy lemon curd in a buttery tart shell topped with fluffy meringue" 
+        {
+          name: "Lemon Meringue Tart",
+          price: "$5.25",
+          description: "Tangy lemon curd in a buttery tart shell topped with fluffy meringue"
         },
-        { 
-          name: "Ice Cream Sundae", 
-          price: "$6.00", 
-          description: "Vanilla ice cream with your choice of toppings and whipped cream" 
+        {
+          name: "Ice Cream Sundae",
+          price: "$6.00",
+          description: "Vanilla ice cream with your choice of toppings and whipped cream"
         }
       ]
     }
@@ -286,7 +292,7 @@ function App() {
   return (
     <div className="app">
       {/* Floating Dock Navigation */}
-      <Dock 
+      <Dock
         items={dockItems}
         magnification={80}
         baseItemSize={60}
@@ -296,14 +302,14 @@ function App() {
       {/* Hero Section */}
       <section id="home" className="hero">
         <div className="aurora-bg">
-          <Aurora 
+          <Aurora
             colorStops={["#ff6b35", "#fbbf24", "#f7f3e9"]}
             amplitude={1.2}
             blend={0.6}
           />
         </div>
         <div className="particles-bg">
-          <Particles 
+          <Particles
             particleCount={150}
             particleColors={["#ff6b35", "#fbbf24", "#f7f3e9"]}
             moveParticlesOnHover={true}
@@ -317,10 +323,25 @@ function App() {
             <span>🐾 Est. 2024 • Adoption Partner • Cat Sanctuary</span>
           </div>
           <h1 className="hero-title">
-            <ShinyText text="Plaid Cat Cafe" speed={4} />
+            <SplitText
+              splitBy="words"
+              delay={0.3}
+              duration={0.8}
+              animationType="slideIn"
+            >
+              Plaid Cat Cafe
+            </SplitText>
           </h1>
           <p className="hero-subtitle">
+            <SplitText
+              splitBy="words"
+              delay={0.20}
+              duration={0.6}
+              animationType="slideIn"
+            >
+            </SplitText>
             Where every cup of coffee comes with a side of purrs, and every visit helps a cat find their forever home
+
           </p>
           <div className="hero-features">
             <div className="feature">
@@ -399,7 +420,7 @@ function App() {
                     <h3>{cat.name}</h3>
                     <p className="cat-breed">{cat.breed} • {cat.age} • {cat.gender}</p>
                     <p className="cat-personality">{cat.personality}</p>
-                    <button 
+                    <button
                       className="learn-more-btn"
                       onClick={() => openCatProfile(cat)}
                     >
@@ -437,13 +458,13 @@ function App() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="cat-profile-body">
                 <div className="profile-section">
                   <h3>About {selectedCat.name}</h3>
                   <p>{selectedCat.fullDescription}</p>
                 </div>
-                
+
                 <div className="profile-section">
                   <h3>What {selectedCat.name} Loves</h3>
                   <div className="likes-grid">
@@ -452,17 +473,17 @@ function App() {
                     ))}
                   </div>
                 </div>
-                
+
                 <div className="profile-section">
                   <h3>{selectedCat.name}'s Story</h3>
                   <p>{selectedCat.story}</p>
                 </div>
-                
+
                 <div className="profile-section">
                   <h3>Special Notes</h3>
                   <p><strong>Special Needs:</strong> {selectedCat.specialNeeds}</p>
                 </div>
-                
+
                 <div className="profile-section">
                   <h3>Photo Gallery</h3>
                   <div className="photo-gallery">
@@ -471,7 +492,7 @@ function App() {
                     ))}
                   </div>
                 </div>
-                
+
                 {selectedCat.adoptionStatus === "Available for adoption" && (
                   <div className="adoption-cta">
                     <h3>Interested in Adopting {selectedCat.name}?</h3>
@@ -533,6 +554,191 @@ function App() {
         </div>
       </section>
 
+      {/* Events & Reservations Section */}
+      <section id="events" className="events-section">
+        <div className="container">
+          <ScrollReveal>
+            <h2 className="section-title">
+              <SplitText
+                splitBy="words"
+                delay={0.1}
+                duration={0.8}
+                animationType="fadeUp"
+              >
+                Events & Reservations
+              </SplitText>
+            </h2>
+            <p className="section-subtitle">
+              <SplitText
+                splitBy="words"
+                delay={0.05}
+                duration={0.6}
+                animationType="slideIn"
+              >
+                Make your special moments even more memorable with our feline friends
+              </SplitText>
+            </p>
+          </ScrollReveal>
+
+          <div className="events-grid">
+            <ScrollReveal delay={200}>
+              <SpotlightCard className="event-card">
+                <div className="event-icon">🎂</div>
+                <h3>Birthday Parties</h3>
+                <p>Celebrate your special day with our adorable cats! Perfect for kids and adults who love feline companionship.</p>
+                <div className="event-features">
+                  <div className="feature">✨ Private party area</div>
+                  <div className="feature">🎈 Custom decorations</div>
+                  <div className="feature">🍰 Birthday cake & treats</div>
+                  <div className="feature">📸 Professional photos</div>
+                  <div className="feature">🐱 Meet & greet with cats</div>
+                </div>
+                <div className="event-pricing">
+                  <span className="price">Starting at $299</span>
+                  <span className="duration">2-hour package</span>
+                </div>
+              </SpotlightCard>
+            </ScrollReveal>
+
+            <ScrollReveal delay={400}>
+              <SpotlightCard className="event-card">
+                <div className="event-icon">💍</div>
+                <h3>Private Events</h3>
+                <p>Host intimate gatherings, proposals, or corporate events in our cozy, cat-filled atmosphere.</p>
+                <div className="event-features">
+                  <div className="feature">🏠 Entire cafe rental</div>
+                  <div className="feature">🍽️ Catering options</div>
+                  <div className="feature">🎵 Custom playlist</div>
+                  <div className="feature">📋 Event planning</div>
+                  <div className="feature">🐾 All cats included</div>
+                </div>
+                <div className="event-pricing">
+                  <span className="price">Starting at $599</span>
+                  <span className="duration">3-hour package</span>
+                </div>
+              </SpotlightCard>
+            </ScrollReveal>
+
+            <ScrollReveal delay={600}>
+              <SpotlightCard className="event-card">
+                <div className="event-icon">👥</div>
+                <h3>Group Reservations</h3>
+                <p>Perfect for team building, book clubs, or friend gatherings. Enjoy coffee and cats together!</p>
+                <div className="event-features">
+                  <div className="feature">👨‍👩‍👧‍👦 Groups of 8-15 people</div>
+                  <div className="feature">☕ Group coffee service</div>
+                  <div className="feature">🍪 Complimentary snacks</div>
+                  <div className="feature">🎯 Team activities</div>
+                  <div className="feature">🐱 Guided cat interactions</div>
+                </div>
+                <div className="event-pricing">
+                  <span className="price">$35 per person</span>
+                  <span className="duration">90-minute experience</span>
+                </div>
+              </SpotlightCard>
+            </ScrollReveal>
+          </div>
+
+          <ScrollReveal delay={800}>
+            <div className="reservation-form-section">
+              <h3>Make a Reservation</h3>
+              <p>Ready to plan your perfect cat cafe experience? Fill out our reservation form and we'll get back to you within 24 hours!</p>
+
+              <form className="reservation-form">
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="event-type">Event Type</label>
+                    <select id="event-type" name="eventType" required>
+                      <option value="">Select an event type</option>
+                      <option value="birthday">Birthday Party</option>
+                      <option value="private">Private Event</option>
+                      <option value="group">Group Reservation</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="guest-count">Number of Guests</label>
+                    <input type="number" id="guest-count" name="guestCount" min="1" max="30" required />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="event-date">Preferred Date</label>
+                    <input type="date" id="event-date" name="eventDate" required />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="event-time">Preferred Time</label>
+                    <select id="event-time" name="eventTime" required>
+                      <option value="">Select a time</option>
+                      <option value="10:00">10:00 AM</option>
+                      <option value="12:00">12:00 PM</option>
+                      <option value="14:00">2:00 PM</option>
+                      <option value="16:00">4:00 PM</option>
+                      <option value="18:00">6:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" name="contactName" required />
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="contact-email">Email</label>
+                    <input type="email" id="contact-email" name="contactEmail" required />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="contact-phone">Phone</label>
+                    <input type="tel" id="contact-phone" name="contactPhone" required />
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="special-requests">Special Requests</label>
+                  <textarea
+                    id="special-requests"
+                    name="specialRequests"
+                    rows="4"
+                    placeholder="Tell us about any special requirements, dietary restrictions, or requests for your event..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" className="cta-button primary">
+                  <span>🎉</span> Submit Reservation Request
+                </button>
+              </form>
+
+              <div className="reservation-info">
+                <div className="info-item">
+                  <span className="info-icon">📞</span>
+                  <div>
+                    <strong>Call Us</strong>
+                    <p>(555) 123-CATS</p>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <span className="info-icon">✉️</span>
+                  <div>
+                    <strong>Email Us</strong>
+                    <p>events@plaidcatcafe.com</p>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <span className="info-icon">⏰</span>
+                  <div>
+                    <strong>Response Time</strong>
+                    <p>Within 24 hours</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* Visit Us Section */}
       <section id="visit" className="visit-section">
         <div className="container">
@@ -544,7 +750,7 @@ function App() {
               Come experience the magic of our cozy cat cafe! Enjoy premium coffee while making new feline friends in our warm, welcoming space.
             </p>
           </ScrollReveal>
-          
+
           <div className="visit-content">
             <ScrollReveal delay={200}>
               <SpotlightCard className="visit-info" spotlightColor="rgba(247, 243, 233, 0.15)">
@@ -557,25 +763,25 @@ function App() {
                   <div className="info-item">
                     <h4>🕒 Hours</h4>
                     <p><strong>Monday - Friday:</strong> 7am - 8pm<br />
-                       <strong>Saturday - Sunday:</strong> 8am - 9pm<br />
-                       <strong>Holidays:</strong> 9am - 6pm</p>
+                      <strong>Saturday - Sunday:</strong> 8am - 9pm<br />
+                      <strong>Holidays:</strong> 9am - 6pm</p>
                   </div>
                   <div className="info-item">
                     <h4>📞 Contact</h4>
                     <p><strong>Phone:</strong> (555) CAT-CAFE<br />
-                       <strong>Email:</strong> hello@plaidcatcafe.com<br />
-                       <strong>Instagram:</strong> @plaidcatcafe</p>
+                      <strong>Email:</strong> hello@plaidcatcafe.com<br />
+                      <strong>Instagram:</strong> @plaidcatcafe</p>
                   </div>
                   <div className="info-item">
                     <h4>💰 Pricing</h4>
                     <p><strong>Cat Time:</strong> $15/hour<br />
-                       <strong>Includes:</strong> Coffee refills<br />
-                       <strong>Students:</strong> $12/hour with ID</p>
+                      <strong>Includes:</strong> Coffee refills<br />
+                      <strong>Students:</strong> $12/hour with ID</p>
                   </div>
                 </div>
               </SpotlightCard>
             </ScrollReveal>
-            
+
             <div className="visit-features">
               <ScrollReveal delay={400}>
                 <SpotlightCard className="feature-card" spotlightColor="rgba(255, 107, 53, 0.15)">
@@ -612,7 +818,7 @@ function App() {
                   </div>
                 </SpotlightCard>
               </ScrollReveal>
-              
+
               <ScrollReveal delay={600}>
                 <SpotlightCard className="feature-card" spotlightColor="rgba(251, 191, 36, 0.15)">
                   <h3>📋 House Rules</h3>
